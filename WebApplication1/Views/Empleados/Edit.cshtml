@@ -1,0 +1,135 @@
+﻿@model WebApplication.Models.Empleado
+
+@{
+    ViewData["Title"] = "Editar Empleado";
+}
+
+<div class="container mt-4">
+    <div class="row justify-content-center">
+        <div class="col-md-8">
+            <div class="card shadow-sm border-0">
+                <div class="card-header bg-warning text-dark">
+                    <h4 class="mb-0">✏️ Editar Información del Empleado</h4>
+                </div>
+                <div class="card-body">
+                    <form asp-action="Edit">
+                        <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
+
+                        <input type="hidden" asp-for="EmpleadoId" />
+                        <input type="hidden" asp-for="TipoIdentificacion" />
+
+                        <h5 class="border-bottom pb-2 mb-3">Datos Personales</h5>
+
+                        <div class="row">
+                            <div class="col-md-12 form-group mb-3">
+                                <label asp-for="Nombre" class="control-label fw-bold"></label>
+                                <input asp-for="Nombre" class="form-control" />
+                                <span asp-validation-for="Nombre" class="text-danger"></span>
+                            </div>
+                            <div class="col-md-6 form-group mb-3">
+                                <label asp-for="PrimerApellido" class="control-label fw-bold">Primer Apellido</label>
+                                <input asp-for="PrimerApellido" class="form-control" />
+                                <span asp-validation-for="PrimerApellido" class="text-danger"></span>
+                            </div>
+                            <div class="col-md-6 form-group mb-3">
+                                <label asp-for="SegundoApellido" class="control-label fw-bold">Segundo Apellido</label>
+                                <input asp-for="SegundoApellido" class="form-control" />
+                                <span asp-validation-for="SegundoApellido" class="text-danger"></span>
+                            </div>
+                        </div>
+
+                        <div class="form-group mb-4">
+                            <label asp-for="FechaNacimiento" class="control-label fw-bold">Fecha de Nacimiento</label>
+                            <input asp-for="FechaNacimiento" type="date" class="form-control" />
+                            <span asp-validation-for="FechaNacimiento" class="text-danger"></span>
+                        </div>
+
+                        <h5 class="border-bottom pb-2 mb-3">Datos Laborales</h5>
+
+                        <div class="row mb-4">
+                            <div class="col-md-6 form-group">
+                                <label asp-for="Categoria" class="control-label fw-bold">Categoría / Puesto</label>
+                                <select asp-for="Categoria" class="form-select">
+                                    <option value="">-- Seleccione --</option>
+                                    <option value="Mesero">Mesero</option>
+                                    <option value="Salonero">Salonero</option>
+                                    <option value="Lavaplatos">Lavaplatos</option>
+                                    <option value="Recepcionista">Recepcionista</option>
+                                    <option value="Administrador">Administrador</option>
+                                    <option value="Mantenimiento">Mantenimiento</option>
+                                    <option value="Cocinero">Cocinero</option>
+                                    <option value="Chef">Chef</option>
+                                    <option value="Limpieza">Limpieza</option>
+                                    <option value="Cocina">Cocina</option>
+                                    <option value="Seguridad">Seguridad</option>
+                                    <option value="Atención al Cliente">Atención al Cliente</option>
+                                    <option value="Guía Turístico">Guía Turístico</option>
+                                </select>
+                                <span asp-validation-for="Categoria" class="text-danger"></span>
+                            </div>
+
+                            <div class="col-md-6 form-group">
+                                <label asp-for="SalarioMensual" class="control-label fw-bold">Salario Mensual</label>
+                                <div class="input-group">
+                                    <span class="input-group-text bg-light">₡</span>
+                                    <input asp-for="SalarioMensual" type="number" step="0.01" class="form-control" placeholder="0.00" />
+                                </div>
+                                <span asp-validation-for="SalarioMensual" class="text-danger"></span>
+                            </div>
+                        </div>
+
+                        <h5 class="border-bottom pb-2 mb-3">Datos de Ubicación</h5>
+
+                        <div class="row">
+                            <div class="col-md-4 form-group mb-3">
+                                <label asp-for="Provincia" class="control-label fw-bold"></label>
+                                <select asp-for="Provincia" class="form-select">
+                                    <option value="">-- Seleccione --</option>
+                                    <option value="San José">San José</option>
+                                    <option value="Alajuela">Alajuela</option>
+                                    <option value="Cartago">Cartago</option>
+                                    <option value="Heredia">Heredia</option>
+                                    <option value="Guanacaste">Guanacaste</option>
+                                    <option value="Puntarenas">Puntarenas</option>
+                                    <option value="Limón">Limón</option>
+                                </select>
+                                <span asp-validation-for="Provincia" class="text-danger"></span>
+                            </div>
+                            <div class="col-md-4 form-group mb-3">
+                                <label asp-for="Canton" class="control-label fw-bold">Cantón</label>
+                                <input asp-for="Canton" class="form-control" placeholder="Ej. Escazú" />
+                                <span asp-validation-for="Canton" class="text-danger"></span>
+                            </div>
+                            <div class="col-md-4 form-group mb-3">
+                                <label asp-for="Distrito" class="control-label fw-bold"></label>
+                                <input asp-for="Distrito" class="form-control" placeholder="Ej. San Rafael" />
+                                <span asp-validation-for="Distrito" class="text-danger"></span>
+                            </div>
+                        </div>
+
+                        <div class="form-group mb-4">
+                            <label asp-for="DireccionExacta" class="control-label fw-bold">Dirección Exacta</label>
+                            <textarea asp-for="DireccionExacta" class="form-control" rows="2" placeholder="Señas exactas..."></textarea>
+                            <span asp-validation-for="DireccionExacta" class="text-danger"></span>
+                        </div>
+
+                        <div class="d-flex justify-content-between mt-4">
+                            <a asp-action="Index" class="btn btn-outline-secondary">
+                                ⬅️ Volver a la Lista
+                            </a>
+                            <button type="submit" class="btn btn-warning fw-bold">
+                                💾 Guardar Cambios
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}

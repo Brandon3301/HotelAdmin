@@ -1,0 +1,80 @@
+﻿@model WebApplication.Models.Habitacion
+
+@{
+    ViewData["Title"] = "Editar Habitación";
+}
+
+<div class="container mt-4">
+    <div class="row justify-content-center">
+        <div class="col-md-8">
+            <div class="card shadow-sm border-0">
+                <div class="card-header bg-warning text-dark">
+                    <h4 class="mb-0">✏️ Editar Información de la Habitación</h4>
+                </div>
+                <div class="card-body bg-light">
+                    <form asp-action="Edit" method="post">
+                        <div asp-validation-summary="ModelOnly" class="alert alert-danger font-weight-bold" role="alert"></div>
+
+                        <input type="hidden" asp-for="NumeroHabitacion" />
+
+                        <div class="alert alert-secondary text-center mb-4">
+                            <strong>Editando los datos de la Habitación N°:</strong> <span class="fs-4 text-dark">@Model.NumeroHabitacion</span>
+                        </div>
+
+                        <div class="form-group mb-4">
+                            <label asp-for="TipoHabitacion" class="form-label fw-bold text-primary">Categoría de Habitación (Guía de Rangos)</label>
+                            <select asp-for="TipoHabitacion" class="form-select border-primary shadow-sm">
+                                <option value="">-- Seleccione una categoría --</option>
+                                <option value="Jr Start">Jr Start (Rango 1-250 | $50-$399)</option>
+                                <option value="Vista al Mar">Vista al Mar (Rango 251-450 | $400-$599)</option>
+                                <option value="Master Start">Master Start (Rango 451-500 | $600-$800)</option>
+                            </select>
+                            <span asp-validation-for="TipoHabitacion" class="text-danger"></span>
+                        </div>
+
+                        <div class="row mb-3">
+                            <div class="col-md-6 form-group">
+                                <label asp-for="PrecioPorNoche" class="form-label fw-bold">Precio por Noche ($)</label>
+                                <div class="input-group">
+                                    <span class="input-group-text bg-secondary text-white">$</span>
+                                    <input asp-for="PrecioPorNoche" class="form-control" type="number" step="0.01" />
+                                </div>
+                                <span asp-validation-for="PrecioPorNoche" class="text-danger"></span>
+                            </div>
+
+                            <div class="col-md-6 form-group">
+                                <label asp-for="TvSatelital" class="form-label fw-bold">¿Cuenta con TV Satelital?</label>
+                                <select asp-for="TvSatelital" class="form-select">
+                                    <option value="true">Sí</option>
+                                    <option value="false">No</option>
+                                </select>
+                                <span asp-validation-for="TvSatelital" class="text-danger"></span>
+                            </div>
+                        </div>
+
+                        <div class="form-group mb-4">
+                            <label asp-for="PendientesMantenimiento" class="form-label fw-bold">Pendientes de Mantenimiento</label>
+                            <textarea asp-for="PendientesMantenimiento" class="form-control" rows="3" placeholder="Indique si hay algún daño, reparación o limpieza especial..."></textarea>
+                            <span asp-validation-for="PendientesMantenimiento" class="text-danger"></span>
+                        </div>
+
+                        <div class="d-flex justify-content-between mt-4">
+                            <a asp-action="Index" class="btn btn-outline-secondary shadow-sm">
+                                ⬅️ Volver a la Lista
+                            </a>
+                            <button type="submit" class="btn btn-warning fw-bold shadow-sm">
+                                💾 Guardar Cambios
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}

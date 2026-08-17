@@ -1,0 +1,154 @@
+﻿@model WebApplication.Models.Cliente
+
+@{
+    ViewData["Title"] = "Registrar Cliente";
+}
+
+<div class="container mt-4">
+    <div class="row justify-content-center">
+        <div class="col-md-8">
+            <div class="card shadow-sm border-0">
+                <div class="card-header bg-dark text-white py-3">
+                    <h5 class="mb-0">🏩 Registro de Nuevo Cliente</h5>
+                </div>
+                <div class="card-body p-4">
+
+                    <form asp-action="Create" method="post" id="formCliente">
+                        @Html.AntiForgeryToken()
+
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+
+                                <!--- label y select juntos crean el drop down, asp for les da el formato requerido --->
+                                <label asp-for="TipoIdentificacion" class="form-label font-weight-bold">Tipo de Documento</label>
+                                <select asp-for="TipoIdentificacion" id="ddlTipoDoc" class="form-select" required>
+                                    <option value="">-- Seleccione una opción --</option>
+                                    <option value="Cedula">Cédula Física (Costa Rica)</option>
+                                    <option value="Dimex">DIMEX</option>
+                                    <option value="Pasaporte">Pasaporte</option>
+                                </select>
+                                <span asp-validation-for="TipoIdentificacion" class="text-danger small"></span>
+                            </div>
+
+                            <div class="col-md-6 mb-3">
+                                <label asp-for="ClienteId" class="form-label font-weight-bold">Número de Identificación</label>
+                                <input asp-for="ClienteId" id="txtIdentificacion" class="form-control" placeholder="Seleccione primero el tipo de documento" disabled required />
+                                <span asp-validation-for="ClienteId" class="text-danger small" id="valIdentificacion"></span>
+                                <div id="txtAyuda" class="form-text text-muted"></div>
+                            </div>
+                        </div>
+
+                        <div class="row">
+                            <div class="col-md-4 mb-3">
+                                <label asp-for="Nombre" class="form-label font-weight-bold">Nombre</label>
+                                <input asp-for="Nombre" class="form-control" />
+                                <span asp-validation-for="Nombre" class="text-danger small"></span>
+                            </div>
+
+                            <div class="col-md-4 mb-3">
+                                <label asp-for="PrimerApellido" class="form-label font-weight-bold">Primer A</label>
+                                <input asp-for="PrimerApellido" class="form-control" />
+                                <span asp-validation-for="PrimerApellido" class="text-danger small"></span>
+                            </div>
+
+                            <div class="col-md-4 mb-3">
+                                <label asp-for="SegundoApellido" class="form-label font-weight-bold">Segundo A</label>
+                                <input asp-for="SegundoApellido" class="form-control" />
+                                <span asp-validation-for="SegundoApellido" class="text-danger small"></span>
+                            </div>
+                        </div>
+
+                        <div class="row">
+                            <div class="col-md-6 mb-4">
+                                <label asp-for="FechaNacimiento" class="form-label font-weight-bold">Fecha de Nacimiento</label>
+                                <input asp-for="FechaNacimiento" type="date" class="form-control" />
+                                <span asp-validation-for="FechaNacimiento" class="text-danger small"></span>
+                            </div>
+                        </div>
+
+                        <div class="d-flex justify-content-end gap-2">
+                            <a asp-action="Index" class="btn btn-outline-secondary">Cancelar</a>
+                            <button type="submit" class="btn btn-dark px-4">Guardar Cliente</button>
+                        </div>
+                    </form>
+
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+<!---- se realiza una doble validacion 
+    1. Validacion del lado del cliente (JavaScript)
+    2. Validacion del lado del servidor (Data Annotations)
+    https://www.w3schools.com/html/html_scripts.asp
+    ---->
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+
+    <script>
+        const ddlTipoDoc = document.getElementById('ddlTipoDoc');
+        const inputId = document.getElementById('txtIdentificacion');
+        const txtAyuda = document.getElementById('txtAyuda');
+        const form = document.getElementById('formCliente');
+
+        // Diccionario con las expresiones regulares exactas solicitadas por la UNED
+        const regExps = {
+            "Cedula": /^[1-9]-\d{4}-\d{4}$/,      // Ejemplo: 1-1111-0909 (11 caracteres con guiones)
+            "Dimex": /^\d{12}$/,                  // Exactamente 12 números
+            "Pasaporte": /^[a-zA-Z0-9]{1,50}$/    // Alfanumérico de 1 a 50 caracteres
+        };
+
+        ddlTipoDoc.addEventListener('change', function () {
+            var tipo = this.value;
+
+            if (tipo === "") {
+                inputId.disabled = true;
+                inputId.value = "";
+                inputId.placeholder = "Seleccione primero el tipo de documento";
+                txtAyuda.textContent = "";
+                return;
+            }
+
+            inputId.disabled = false;
+            inputId.value = ""; // Limpiamos para evitar que quede basura de otro tipo
+            inputId.classList.remove('is-invalid', 'is-valid');
+
+            if (tipo === "Cedula") {
+                inputId.placeholder = "Ej: 1-1111-0909";
+                txtAyuda.textContent = "Requerido formato: 11 dígitos incluyendo guiones.";
+            }
+            else if (tipo === "Dimex") {
+                inputId.placeholder = "Ej: 123456789012";
+                txtAyuda.textContent = "Requerido formato: Exactamente 12 dígitos numéricos.";
+            }
+            else if (tipo === "Pasaporte") {
+                inputId.placeholder = "Ej: AP453211";
+                txtAyuda.textContent = "Requerido formato: Alfanumérico de 1 a 50 caracteres.";
+            }
+        });
+
+        // VALIDACIÓN EXTRA AL INTENTAR ENVIAR EL FORMULARIO
+        form.addEventListener('submit', function (event) {
+            var tipo = ddlTipoDoc.value;
+            var valor = inputId.value;
+
+            if (tipo && regExps[tipo]) {
+                // Si el texto NO calza con la expresión regular del tipo seleccionado
+                if (!regExps[tipo].test(valor)) {
+                    event.preventDefault(); // <-- DETIENE EL ENVÍO ABSOLUTAMENTE
+                    event.stopPropagation();
+
+                    inputId.classList.add('is-invalid');
+                    alert("Error: El número de identificación no coincide con el formato requerido para " + tipo);
+                } else {
+                    inputId.classList.remove('is-invalid');
+                    inputId.classList.add('is-valid');
+                }
+            }
+        });
+    </script>
+}

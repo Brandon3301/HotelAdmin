@@ -1,0 +1,97 @@
+﻿<!---------------
+
+video explicativo del proyecto
+
+------------------->
+<!------------
+    https://drive.google.com/file/d/1kbaDQWyptNwyXpkvmgqOk28qT86jp2HG/view?usp=sharing
+
+-------------->
+
+
+@model IEnumerable<WebApplication.Models.Cliente>
+
+@{
+    ViewData["Title"] = "Listado de Clientes";
+}
+
+<div class="container mt-4">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h2> 📎 Control y Registro de Clientes</h2>
+        @if (TempData["MensajeError"] != null)
+        {
+            <div class="alert alert-danger alert-dismissible fade show shadow-sm mb-4" role="alert">
+                <strong>Atención:</strong> @TempData["MensajeError"]
+                <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+            </div>
+        }
+
+        @if (TempData["MensajeExito"] != null)
+        {
+            <div class="alert alert-success alert-dismissible fade show shadow-sm mb-4" role="alert">
+                @TempData["MensajeExito"]
+                <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+            </div>
+        }
+        <div class="d-flex gap-2">
+            <a asp-action="Create" class="btn btn-outline-dark shadow-sm">➕ Registrar Nuevo Cliente</a>
+        
+            <a asp-action="Buscar" class="btn btn-primary shadow-sm">🔍 Buscar Cliente</a>
+
+            <a asp-action="Index" class="btn btn-outline-secondary shadow-sm">🔄 Refrescar Lista</a>
+        </div>
+    </div>
+
+    <div class="card shadow-sm border-0">
+        <div class="card-body p-0">
+            <div class="table-responsive">
+                <table class="table table-striped table-hover align-middle mb-0">
+                    <thead class="table-dark">
+                        <tr>
+                            <th>Tipo Doc.</th>
+                            <th>Identificación</th>
+                            <th>Nombre Completo</th>
+                            <th>Fecha Nacimiento</th>
+                            <th class="text-center">Acciones</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @* Si la lista en memoria está vacía, mostramos un mensaje amigable *@
+                        @if (Model == null || !Model.Any())
+                        {
+                            <tr>
+                                <td colspan="5" class="text-center py-5 text-muted">
+                                    <i class="bi bi-people" style="font-size: 2rem;"></i>
+                                    <p class="mt-2 mb-0">No hay clientes registrados en la memoria del sistema.</p>
+                                </td>
+                            </tr>
+                        }
+                        else
+                        {
+                            @* Recorremos cada cliente guardado en el Singleton e imprimimos su fila *@
+                            @foreach (var cliente in Model)
+                            {
+                                <tr>
+                                    <td>
+                                        <span class="badge bg-secondary">@cliente.TipoIdentificacion</span>
+                                    </td>
+                                    <td class="font-weight-bold">@cliente.ClienteId</td>
+                                    <td>@cliente.Nombre @cliente.PrimerApellido @cliente.SegundoApellido</td>
+                                    <td>@cliente.FechaNacimiento.ToString("dd/MM/yyyy")</td>
+                                    <td class="text-center">
+                                        <div class="btn-group btn-group-sm" role="group">
+                                            <a asp-action="Delete" asp-route-id="@cliente.ClienteId" class="btn btn-outline-danger" title="Eliminar">🗑️</a>
+                                        </div>
+                                        <div class="btn-group btn-group-sm" role="group">
+                                            <a asp-action="Edit" asp-route-id="@cliente.ClienteId" class="btn btn-outline-warning" title="Editar">✍🏼</a>
+                                        </div>
+                                    </td>
+                                </tr>
+                            }
+                        }
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>

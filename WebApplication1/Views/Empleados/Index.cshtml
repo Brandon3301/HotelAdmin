@@ -1,0 +1,79 @@
+﻿@model IEnumerable<WebApplication.Models.Empleado>
+
+@{
+    ViewData["Title"] = "Listado de Empleados";
+}
+
+<div class="container mt-4">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h2>💼 Control y Registro de Empleados</h2>
+        <div class="d-flex gap-2">
+            <a asp-action="Create" class="btn btn-primary shadow-sm">➕ Registrar Nuevo Empleado </a>
+
+            <a asp-action="Buscar" class="btn btn-outline-dark shadow-sm">🔍 Buscar Empleado</a>
+
+            <a asp-action="Index" class="btn btn-outline-secondary shadow-sm">🔄 Refrescar Lista</a>
+        </div>
+    </div>
+
+    <div class="card shadow-sm border-0">
+        <div class="card-body p-0">
+            <div class="table-responsive">
+                <table class="table table-striped table-hover align-middle mb-0">
+                    <thead class="table-dark">
+                        <tr>
+                            <th>Identificación</th>
+                            <th>Nombre Completo</th>
+                            <th>Puesto</th>
+                            <th>Salario Mensual</th>
+                            <th>Fecha Ingreso</th>
+                            <th>Provincia</th>
+                            <th>Cantón</th>
+                            <th>Distrito</th>
+                            <th>Acciones</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @if (Model == null || !Model.Any())
+                        {
+                            <tr>
+                                <td colspan="9" class="text-center py-5 text-muted">
+                                    <p class="mb-0">No hay empleados registrados en el sistema.</p>
+                                </td>
+                            </tr>
+                        }
+                        else
+                        {
+                            @foreach (var emp in Model)
+                            {
+                                <tr>
+                                    <td>
+                                        <small class="text-muted d-block">@emp.TipoIdentificacion</small>
+                                        <strong>@emp.EmpleadoId</strong>
+                                    </td>
+                                    <td>@emp.Nombre @emp.PrimerApellido @emp.SegundoApellido</td>
+                                    <td><span class="badge bg-info text-dark text-capitalize">@emp.Categoria</span></td>
+                                    <td>₡@emp.SalarioMensual.ToString("N2")</td>
+                                    <td>@emp.FechaIngreso.ToString("dd/MM/yyyy")</td>
+
+                                    <td>@emp.Provincia</td>
+                                    <td>@emp.Canton</td>
+                                    <td>@emp.Distrito</td>
+
+                                    <td>
+                                        <div class="btn-group btn-group-sm" role="group">
+                                            <a asp-action="Delete" asp-route-id="@emp.EmpleadoId" class="btn btn-outline-danger" title="Eliminar">🗑️</a>
+                                        </div>
+                                        <div class="btn-group btn-group-sm" role="group">
+                                            <a asp-action="Edit" asp-route-id="@emp.EmpleadoId" class="btn btn-outline-warning" title="Editar">✍🏼</a>
+                                        </div>
+                                    </td>
+                                </tr>
+                            }
+                        }
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>

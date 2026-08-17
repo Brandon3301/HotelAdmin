@@ -1,0 +1,104 @@
+﻿@model IEnumerable<WebApplication.Models.Reservacion>
+
+@{
+    ViewData["Title"] = "Control de Reservaciones";
+}
+
+<div class="container mt-4">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h2>🛎️ Sistema de Reservaciones</h2>
+        <div class="d-flex gap-2">
+            <a asp-action="Buscar" class="btn btn-outline-dark shadow-sm">🔍 Buscar Código</a>
+            <a asp-action="Create" class="btn btn-primary shadow-sm">➕ Crear Reservación</a>
+            <a asp-action="Index" class="btn btn-outline-secondary shadow-sm">🔄 Refrescar Lista</a>
+
+            <a asp-action="ReporteSemanal" class="btn btn-success shadow-sm fw-bold">📊 Ver Reporte Semanal</a>
+        </div>
+    </div>
+
+    @if (TempData["MensajeError"] != null)
+    {
+        <div class="alert alert-danger alert-dismissible fade show shadow-sm" role="alert">
+            <strong>⚠️ Error de integridad:</strong> @TempData["MensajeError"]
+            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+        </div>
+    }
+    @if (TempData["MensajeExito"] != null)
+    {
+        <div class="alert alert-success alert-dismissible fade show shadow-sm" role="alert">
+            <strong>✓ Éxito:</strong> @TempData["MensajeExito"]
+            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+        </div>
+    }
+
+    <div class="card shadow-sm border-0">
+        <div class="card-body p-0">
+            <div class="table-responsive">
+                <table class="table table-striped table-hover align-middle mb-0">
+                    <thead class="table-dark">
+                        <tr>
+                            <th>Código</th>
+                            <th>Cliente (ID)</th>
+                            <th>Habitación</th>
+                            <th>Estancia (Ingreso / Salida)</th>
+                            <th>Total (Inc. IVA)</th>
+                            <th>Estado</th>
+                            <th class="text-center">Acciones</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @if (Model == null || !Model.Any())
+                        {
+                            <tr>
+                                <td colspan="7" class="text-center py-5 text-muted">
+                                    <p class="mb-0">No se han registrado reservaciones en el sistema todavía.</p>
+                                </td>
+                            </tr>
+                        }
+                        else
+                        {
+                            @foreach (var res in Model)
+                            {
+                                string badgeColor = res.Estado.ToLower() == "finalizada" ? "bg-success" :
+                                                   res.Estado.ToLower() == "reservada" ? "bg-primary" :
+                                                   res.Estado.ToLower() == "cancelada" ? "bg-danger" :
+                                                   res.Estado.ToLower() == "en proceso" ? "bg-warning text-dark" : "bg-secondary";
+                                <tr>
+                                    <td><strong class="text-monospace text-primary">@res.ReservacionId</strong></td>
+                                    <td>👤 @res.ClienteId</td>
+                                    <td>🚪 N° @res.NumeroHabitacion</td>
+                                    <td>
+                                        <small>
+                                            <strong>In:</strong> @res.FechaInicio.ToString("dd/MM/yyyy") <br />
+                                            <strong>Out:</strong> @res.FechaSalida.ToString("dd/MM/yyyy")
+                                        </small>
+                                    </td>
+                                    <td>
+                                        <strong>$@res.MontoTotal.ToString("N2")</strong>
+                                        @if (res.PorcentajeDescuento > 0)
+                                        {
+                                            <br /><span class="badge bg-success small">-@res.PorcentajeDescuento% Desc</span>
+                                        }
+                                    </td>
+                                    <td>
+                                        <span class="badge @badgeColor px-3 py-2">@res.Estado</span>
+                                    </td>
+                                    <td class="text-center">
+                                        <div class="d-inline-flex gap-1">
+                                            <div class="btn-group btn-group-sm" role="group">
+                                                <a asp-action="Delete" asp-route-id="@res.ReservacionId" class="btn btn-outline-danger" title="Eliminar">🗑️</a>
+                                            </div>
+                                            <div class="btn-group btn-group-sm" role="group">
+                                                <a asp-action="Edit" asp-route-id="@res.ReservacionId" class="btn btn-outline-warning" title="Editar">✍🏼</a>
+                                            </div>
+                                        </div>
+                                    </td>
+                                </tr>
+                            }
+                        }
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>

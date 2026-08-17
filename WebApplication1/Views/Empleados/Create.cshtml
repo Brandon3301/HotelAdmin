@@ -1,0 +1,197 @@
+﻿@model WebApplication.Models.Empleado
+
+@{
+    ViewData["Title"] = "Registrar Empleado";
+}
+
+<div class="container mt-4">
+    <div class="row justify-content-center">
+        <div class="col-md-8">
+            <div class="card shadow-sm border-0">
+                <div class="card-header bg-dark text-white py-3">
+                    <h5 class="mb-0">💼 Registro de Nuevo Empleado</h5>
+                </div>
+                <div class="card-body p-4">
+
+                    <form asp-action="Create" method="post" id="formEmpleado">
+                        @Html.AntiForgeryToken()
+
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label asp-for="TipoIdentificacion" class="form-label font-weight-bold">Tipo de Documento</label>
+                                <select asp-for="TipoIdentificacion" id="ddlTipoDoc" class="form-select" required>
+                                    <option value="">-- Seleccione una opción --</option>
+                                    <option value="Cedula">Cédula Física</option>
+                                    <option value="Dimex">DIMEX</option>
+                                </select>
+                                <span asp-validation-for="TipoIdentificacion" class="text-danger small"></span>
+                            </div>
+
+                            <div class="col-md-6 mb-3">
+                                <label asp-for="EmpleadoId" class="form-label font-weight-bold">Número de Identificación</label>
+                                <input asp-for="EmpleadoId" id="txtIdentificacion" class="form-control" placeholder="Seleccione el tipo de documento" required />
+                                <span asp-validation-for="EmpleadoId" class="text-danger small"></span>
+                                <div id="txtAyuda" class="form-text text-muted"></div>
+                            </div>
+                        </div>
+
+                        <div class="row">
+                            <div class="col-md-4 mb-3">
+                                <label asp-for="Nombre" class="form-label font-weight-bold">Nombre</label>
+                                <input asp-for="Nombre" class="form-control" required />
+                                <span asp-validation-for="Nombre" class="text-danger small"></span>
+                            </div>
+
+                            <div class="col-md-4 mb-3">
+                                <label asp-for="PrimerApellido" class="form-label font-weight-bold">Primer Apellido</label>
+                                <input asp-for="PrimerApellido" class="form-control" required />
+                                <span asp-validation-for="PrimerApellido" class="text-danger small"></span>
+                            </div>
+
+                            <div class="col-md-4 mb-3">
+                                <label asp-for="SegundoApellido" class="form-label font-weight-bold">Segundo Apellido</label>
+                                <input asp-for="SegundoApellido" class="form-control" required />
+                                <span asp-validation-for="SegundoApellido" class="text-danger small"></span>
+                            </div>
+                        </div>
+
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label asp-for="FechaNacimiento" class="form-label font-weight-bold">Fecha de Nacimiento</label>
+                                <input asp-for="FechaNacimiento" type="date" class="form-control" required />
+                                <span asp-validation-for="FechaNacimiento" class="text-danger small"></span>
+                            </div>
+
+                            <div class="col-md-6 mb-3">
+                                <label asp-for="FechaIngreso" class="form-label font-weight-bold">Fecha de Ingreso</label>
+                                <input asp-for="FechaIngreso" type="date" class="form-control" required />
+                                <span asp-validation-for="FechaIngreso" class="text-danger small"></span>
+                            </div>
+                        </div>
+
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label asp-for="SalarioMensual" class="form-label font-weight-bold">Salario Mensual (₡)</label>
+                                <input asp-for="SalarioMensual" type="number" step="0.01" min="0" max="5000000" class="form-control" placeholder="Ej: 450000" required />
+                                <span asp-validation-for="SalarioMensual" class="text-danger small"></span>
+                            </div>
+
+                            <div class="col-md-6 mb-4">
+                                <label asp-for="Categoria" class="form-label font-weight-bold">Categoría de Puesto</label>
+                                <select asp-for="Categoria" class="form-select" required>
+                                    <option value="">-- Seleccione un puesto --</option>
+                                    <option value="mesero">Mesero</option>
+                                    <option value="salonero">Salonero</option>
+                                    <option value="lavaplatos">Lavaplatos</option>
+                                    <option value="recepcionista">Recepcionista</option>
+                                    <option value="administrador">Administrador</option>
+                                    <option value="mantenimiento">Mantenimiento</option>
+                                    <option value="cocinero">Cocinero</option>
+                                    <option value="Chef">Chef</option>
+                                    <option value="limpieza">Limpieza</option>
+                                    <option value="cocina">Cocina</option>
+                                    <option value="seguridad">Seguridad</option>
+                                    <option value="atención al cliente">Atención al Cliente</option>
+                                    <option value="guía turístico">Guía Turístico</option>
+                                    <option value="encargado de reservaciones">Encargado de Reservaciones</option>
+                                </select>
+                                <span asp-validation-for="Categoria" class="text-danger small"></span>
+                            </div>
+                        </div>
+
+                        <div class="form-group mb-3">
+                            <label asp-for="Provincia" class="control-label"></label>
+                            <select asp-for="Provincia" class="form-control">
+                                <option value="">-- Seleccione una Provincia --</option>
+                                <option value="San José">San José</option>
+                                <option value="Alajuela">Alajuela</option>
+                                <option value="Cartago">Cartago</option>
+                                <option value="Heredia">Heredia</option>
+                                <option value="Guanacaste">Guanacaste</option>
+                                <option value="Puntarenas">Puntarenas</option>
+                                <option value="Limón">Limón</option>
+                            </select>
+                            <span asp-validation-for="Provincia" class="text-danger"></span>
+                        </div>
+
+                        <div class="form-group mb-3">
+                            <label asp-for="Canton" class="control-label"></label>
+                            <input asp-for="Canton" class="form-control" placeholder="Ej. Escazú" />
+                            <span asp-validation-for="Canton" class="text-danger"></span>
+                        </div>
+
+                        <div class="form-group mb-3">
+                            <label asp-for="Distrito" class="control-label"></label>
+                            <input asp-for="Distrito" class="form-control" placeholder="Ej. San Rafael" />
+                            <span asp-validation-for="Distrito" class="text-danger"></span>
+                        </div>
+
+                        <div class="form-group mb-3">
+                            <label asp-for="DireccionExacta" class="control-label">Dirección Exacta</label>
+                            <textarea asp-for="DireccionExacta" class="form-control" rows="3" placeholder="Señas exactas..."></textarea>
+                            <span asp-validation-for="DireccionExacta" class="text-danger"></span>
+                        </div>
+
+                        <div class="d-flex justify-content-end gap-2">
+                            <a asp-action="Index" class="btn btn-outline-secondary">Cancelar</a>
+                            <button type="submit" class="btn btn-dark px-4">Guardar Empleado</button>
+                        </div>
+
+
+                    </form>
+
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+
+    <script>
+        const ddlTipoDoc = document.getElementById('ddlTipoDoc');
+        const inputId = document.getElementById('txtIdentificacion');
+        const txtAyuda = document.getElementById('txtAyuda');
+        const form = document.getElementById('formEmpleado');
+
+        const regExps = {
+            "Cedula": /^[1-9]-\d{4}-\d{4}$/,
+            "Dimex": /^\d{12}$/
+        };
+
+        ddlTipoDoc.addEventListener('change', function () {
+            var tipo = this.value;
+            if (tipo === "") { txtAyuda.textContent = ""; return; }
+            inputId.classList.remove('is-invalid', 'is-valid');
+
+            if (tipo === "Cedula") {
+                inputId.placeholder = "Ej: 1-1111-0909";
+                txtAyuda.textContent = "Requerido: 11 dígitos incluyendo guiones.";
+            }
+            else if (tipo === "Dimex") {
+                inputId.placeholder = "Ej: 123456789012";
+                txtAyuda.textContent = "Requerido: Exactamente 12 dígitos numéricos.";
+            }
+        });
+
+        form.addEventListener('submit', function (event) {
+            var tipo = ddlTipoDoc.value;
+            var valor = inputId.value;
+
+            if (tipo && regExps[tipo]) {
+                if (!regExps[tipo].test(valor)) {
+                    event.preventDefault();
+                    event.stopPropagation();
+                    inputId.classList.add('is-invalid');
+                    alert("Error: El número de identificación no coincide con el formato requerido para " + tipo);
+                } else {
+                    inputId.classList.remove('is-invalid');
+                    inputId.classList.add('is-valid');
+                }
+            }
+        });
+    </script>
+}

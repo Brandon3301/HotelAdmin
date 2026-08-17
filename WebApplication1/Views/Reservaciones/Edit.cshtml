@@ -1,0 +1,112 @@
+﻿@model WebApplication.Models.Reservacion
+
+@{
+    ViewData["Title"] = "Editar Reservación";
+}
+
+<div class="container mt-4">
+    <div class="row justify-content-center">
+        <div class="col-md-10">
+            <div class="card shadow-sm border-0">
+                <div class="card-header bg-warning text-dark">
+                    <h4 class="mb-0">✏️ Editar Información de la Reservación</h4>
+                </div>
+                <div class="card-body bg-light">
+                    <form asp-action="Edit" method="post">
+                        <div asp-validation-summary="ModelOnly" class="alert alert-danger font-weight-bold" role="alert"></div>
+
+                        <input type="hidden" asp-for="ReservacionId" />
+
+                        <h5 class="border-bottom pb-2 mb-3 text-secondary">Datos de Asignación</h5>
+                        <div class="row mb-4">
+                            <div class="col-md-6 form-group">
+                                <label asp-for="ClienteId" class="form-label fw-bold">Cliente</label>
+                                <select asp-for="ClienteId" class="form-select" asp-items="ViewBag.Clientes">
+                                    <option value="">-- Seleccione un Cliente --</option>
+                                </select>
+                                <span asp-validation-for="ClienteId" class="text-danger"></span>
+                            </div>
+
+                            <div class="col-md-6 form-group">
+                                <label asp-for="NumeroHabitacion" class="form-label fw-bold">Habitación</label>
+                                <select asp-for="NumeroHabitacion" class="form-select" asp-items="ViewBag.Habitaciones">
+                                    <option value="">-- Seleccione una Habitación --</option>
+                                </select>
+                                <span asp-validation-for="NumeroHabitacion" class="text-danger"></span>
+                            </div>
+                        </div>
+
+                        <h5 class="border-bottom pb-2 mb-3 text-secondary">Fechas de la Estancia</h5>
+                        <div class="row mb-4">
+                            <div class="col-md-4 form-group">
+                                <label asp-for="FechaRealizacion" class="form-label fw-bold">Fecha de Reserva</label>
+                                <input asp-for="FechaRealizacion" type="date" class="form-control" />
+                                <span asp-validation-for="FechaRealizacion" class="text-danger"></span>
+                            </div>
+
+                            <div class="col-md-4 form-group">
+                                <label asp-for="FechaInicio" class="form-label fw-bold">Check-in</label>
+                                <input asp-for="FechaInicio" type="date" class="form-control" />
+                                <span asp-validation-for="FechaInicio" class="text-danger"></span>
+                            </div>
+
+                            <div class="col-md-4 form-group">
+                                <label asp-for="FechaSalida" class="form-label fw-bold">Check-out</label>
+                                <input asp-for="FechaSalida" type="date" class="form-control" />
+                                <span asp-validation-for="FechaSalida" class="text-danger"></span>
+                            </div>
+                        </div>
+
+                        <h5 class="border-bottom pb-2 mb-3 text-secondary">Condiciones y Estado</h5>
+                        <div class="row mb-3">
+                            <div class="col-md-6 form-group">
+                                <label asp-for="PorcentajeDescuento" class="form-label fw-bold">Descuento (%)</label>
+                                <div class="input-group">
+                                    <input asp-for="PorcentajeDescuento" class="form-control" type="number" min="0" max="100" step="1" />
+                                    <span class="input-group-text bg-secondary text-white">%</span>
+                                </div>
+                                <span asp-validation-for="PorcentajeDescuento" class="text-danger"></span>
+                            </div>
+
+                            <div class="col-md-6 form-group">
+                                <label asp-for="Estado" class="form-label fw-bold text-primary">Estado de la Reservación</label>
+                                <select asp-for="Estado" class="form-select border-primary shadow-sm">
+                                    <option value="Reservada">Reservada</option>
+                                    <option value="En Proceso">En Proceso</option>
+                                    <option value="Finalizada">Finalizada</option>
+                                    <option value="Cancelada">Cancelada</option>
+                                </select>
+                                <span asp-validation-for="Estado" class="text-danger"></span>
+                            </div>
+                        </div>
+
+                        <div class="form-group mb-4">
+                            <label asp-for="SolicitudesEspeciales" class="form-label fw-bold">Solicitudes Especiales</label>
+                            <textarea asp-for="SolicitudesEspeciales" class="form-control" rows="2"></textarea>
+                            <span asp-validation-for="SolicitudesEspeciales" class="text-danger"></span>
+                        </div>
+
+                        <div class="alert alert-info py-2 small">
+                            <i class="bi bi-info-circle"></i> <strong>Nota:</strong> Al guardar los cambios, la tarifa, el IVA y el monto total serán recalculados automáticamente por el sistema basándose en la habitación y descuento actual.
+                        </div>
+
+                        <div class="d-flex justify-content-between mt-4">
+                            <a asp-action="Index" class="btn btn-outline-secondary">
+                                ⬅️ Cancelar y Volver
+                            </a>
+                            <button type="submit" class="btn btn-warning fw-bold shadow-sm">
+                                💾 Actualizar Reservación
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}

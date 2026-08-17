@@ -1,0 +1,28 @@
+﻿@model WebApplication.Models.Cliente
+
+@{
+    ViewData["Title"] = "Confirmar Eliminación";
+}
+
+<div class="container mt-4">
+    <div class="row justify-content-center">
+        <div class="col-md-6">
+            <div class="card border-danger shadow-sm">
+                <div class="card-header bg-danger text-white">
+                    <h5 class="mb-0">⚠️ ¿Confirmar Eliminación?</h5>
+                </div>
+                <div class="card-body text-center py-4">
+                    <p>¿Está seguro de que desea eliminar permanentemente al cliente?</p>
+                    <h4 class="text-dark">@Model.Nombre @Model.PrimerApellido</h4>
+                    <p class="text-muted small">Identificación: @Model.ClienteId</p>
+
+                    <form asp-action="Delete" asp-route-id="@Model.ClienteId" method="post" class="mt-4">
+                        @Html.AntiForgeryToken()
+                        <a asp-action="Index" class="btn btn-outline-secondary px-4 me-2">Cancelar</a>
+                        <button type="submit" class="btn btn-danger px-4">Eliminar Definitivamente</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

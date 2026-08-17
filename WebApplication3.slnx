@@ -1,0 +1,5 @@
+<Solution>
+  <Project Path="Hotel.services/HotelServices.csproj" Id="bd3aac18-d799-4867-86b3-b9ce5d70ec94" />
+  <Project Path="HotelDB/HotelDB.csproj" Id="a9651c3c-a00e-40d3-b559-e26e41283eb6" />
+  <Project Path="WebApplication1/WebApplication.csproj" />
+</Solution>
